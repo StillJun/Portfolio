@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Borshchenko — Developer Portfolio</title>
+<meta name="description" content="Junior web developer from Wrocław, Poland. PHP, JavaScript, MySQL, Python. Building toward cybersecurity.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg:        #0a0e14;
+    --surface:   #11161f;
+    --surface-2: #161c28;
+    --border:    #1f2636;
+    --accent:    #5b8def;
+    --accent-2:  #8aa9f0;
+    --text:      #e6e9ef;
+    --muted:     #7c8aa3;
+    --ok:        #4ade80;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ===== LAYOUT ===== */
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(10, 14, 20, 0.7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-mark {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-mark .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 100px 0 80px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow .bracket { color: var(--accent); }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .line2 {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .hero p.lede {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 36px;
+  }
+
+  .hero p.lede strong { color: var(--text); font-weight: 600; }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #06080d;
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== STATUS READOUT (signature element) ===== */
+  .status-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    max-width: 560px;
+  }
+
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .status-row:last-child { border-bottom: none; }
+
+  .status-label { color: var(--muted); }
+  .status-value { color: var(--text); display: flex; align-items: center; gap: 8px; }
+
+  .status-value .bar {
+    width: 80px;
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .status-value .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+
+  .typing-line {
+    color: var(--ok);
+  }
+
+  .typing-line::after {
+    content: '▌';
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ===== SECTION HEADERS ===== */
+  .section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .section-head .index {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .project-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .project-titlebar .tdot { width: 8px; height: 8px; border-radius: 50%; }
+  .tdot.r { background: #ff5f57; }
+  .tdot.y { background: #febc2e; }
+  .tdot.g { background: #28c840; }
+
+  .project-body { padding: 22px 22px 24px; }
+
+  .project-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .status-progress { background: rgba(91, 141, 239, 0.12); color: var(--accent-2); border: 1px solid rgba(91, 141, 239, 0.3); }
+  .status-planned  { background: rgba(124, 138, 163, 0.1); color: var(--muted); border: 1px solid var(--border); }
+
+  .project-body h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .project-body p {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-2);
+    background: rgba(91, 141, 239, 0.08);
+    border: 1px solid rgba(91, 141, 239, 0.2);
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+
+  .project-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .project-link:hover { color: var(--accent-2); }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+  }
+
+  .skill-group h4 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .skill-item {
+    margin-bottom: 14px;
+  }
+
+  .skill-item-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .skill-item-top span:last-child {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .skill-track {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .skill-fill.in-view { }
+
+  /* ===== ABOUT ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15.5px;
+    margin-bottom: 16px;
+  }
+  .about-text strong { color: var(--text); }
+
+  .about-facts {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .fact-row:last-child { border-bottom: none; }
+  .fact-row .k { color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; }
+  .fact-row .v { color: var(--text); font-weight: 500; text-align: right; }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    text-align: center;
+    padding: 90px 0 100px;
+  }
+
+  .contact-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 16px;
+  }
+
+  .contact-section p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 36px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+  }
+
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark"><span class="dot"></span> adam@wroclaw</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow"><span class="bracket">[</span>4th-year Technikum student · Wrocław, Poland<span class="bracket">]</span></div>
+    <h1>Adam Borshchenko<br><span class="line2">builds things, then breaks them to understand why.</span></h1>
+    <p class="lede">Junior web developer working across <strong>PHP, JavaScript, and MySQL</strong>, with a growing focus on <strong>cybersecurity</strong>. I like shipping real things more than reading about them.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View projects</a>
+      <a href="https://github.com/StillJun" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="status-panel">
+      <div class="status-row">
+        <span class="status-label">status</span>
+        <span class="status-value"><span class="typing-line" id="typing"></span></span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">stack</span>
+        <span class="status-value">PHP · JS · MySQL · Python</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">focus</span>
+        <span class="status-value">web dev <span class="bar"><span class="bar-fill" style="width:80%"></span></span></span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">learning</span>
+        <span class="status-value">security <span class="bar"><span class="bar-fill" style="width:40%"></span></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="index">01</span>
+      <h2>Selected work</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-titlebar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span style="margin-left:6px">sql-query-builder.cs</span>
+        </div>
+        <div class="project-body">
+          <span class="project-status status-progress">IN PROGRESS</span>
+          <h3>SQL Query Builder</h3>
+          <p>A C# console app that builds SELECT, INSERT, UPDATE, and DELETE queries through a fluent, chainable interface — type-safe query construction without writing raw SQL strings by hand.</p>
+          <div class="tag-row">
+            <span class="tag">C#</span>
+            <span class="tag">OOP</span>
+            <span class="tag">Fluent Interface</span>
+          </div>
+          <a href="https://github.com/StillJun/sql-query-builder" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-titlebar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span style="margin-left:6px">scanner.py</span>
+        </div>
+        <div class="project-body">
+          <span class="project-status status-planned">PLANNED</span>
+          <h3>Port Scanner</h3>
+          <p>A multithreaded TCP port scanner with banner grabbing and JSON export, built from raw sockets to understand exactly how network reconnaissance tools work under the hood.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Sockets</span>
+            <span class="tag">Networking</span>
+          </div>
+          <a href="https://github.com/StillJun/port-scanner" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-titlebar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span style="margin-left:6px">auth-system.php</span>
+        </div>
+        <div class="project-body">
+          <span class="project-status status-planned">PLANNED</span>
+          <h3>PHP Auth System</h3>
+          <p>Login and registration with bcrypt hashing, session management, role-based access control, and brute-force lockout — built with plain PHP and MySQL, no frameworks.</p>
+          <div class="tag-row">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Security</span>
+          </div>
+          <a href="https://github.com/StillJun/auth-system" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="index">02</span>
+      <h2>Skills</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Frontend</h4>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>HTML / CSS</span><span>90%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>JavaScript</span><span>70%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Backend</h4>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>PHP</span><span>72%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="72"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>MySQL</span><span>68%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="68"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>Python</span><span>55%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="55"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Tools &amp; Systems</h4>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>Linux (Kali/Ubuntu)</span><span>75%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>Git / GitHub</span><span>65%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="65"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-top"><span>C#</span><span>40%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="40"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="index">03</span>
+      <h2>About</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm an 18-year-old programming technician student in my 4th year at Technikum Nauk Nowoczesnych Terra Nova in Wrocław. I started out wanting to build websites — I still do — but the more I learned about how things <strong>break</strong>, the more I got pulled toward security.</p>
+        <p>I'd rather try something myself and get it wrong than read about it and get it right in theory. Most of what I know about PHP, SQL, and networking came from sitting with a problem until it made sense, not from a course slide.</p>
+        <p>Outside of code, I train regularly and treat consistency as a skill in itself — the same discipline that gets you through a training plan gets you through a project that isn't fun anymore by day three.</p>
+      </div>
+
+      <div class="about-facts">
+        <div class="fact-row"><span class="k">LOCATION</span><span class="v">Wrocław, Poland</span></div>
+        <div class="fact-row"><span class="k">EDUCATION</span><span class="v">Technikum, 4th year</span></div>
+        <div class="fact-row"><span class="k">FOCUS</span><span class="v">Web Dev → Security</span></div>
+        <div class="fact-row"><span class="k">LANGUAGES</span><span class="v">UA · RU · PL · EN</span></div>
+        <div class="fact-row"><span class="k">STATUS</span><span class="v">Open to internships</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section reveal" id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to internships, part-time work, and interesting problems.</p>
+    <div class="contact-links">
+      <a href="mailto:adamborshchenko@gmail.com" class="btn btn-primary">Email me</a>
+      <a href="https://github.com/StillJun" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adam Borshchenko</span>
+    <span>Built with HTML, CSS &amp; JS — no framework</span>
+  </div>
+</footer>
+
+<script>
+  // Typing status line — cycles through a few status phrases
+  const phrases = [
+    'available for internship',
+    'shipping a query builder in C#',
+    'learning network security',
+    'open to part-time work',
+  ];
+  const typingEl = document.getElementById('typing');
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  function tick() {
+    const current = phrases[phraseIndex];
+
+    if (!deleting) {
+      charIndex++;
+      typingEl.textContent = current.slice(0, charIndex);
+      if (charIndex === current.length) {
+        deleting = true;
+        setTimeout(tick, 1600);
+        return;
+      }
+    } else {
+      charIndex--;
+      typingEl.textContent = current.slice(0, charIndex);
+      if (charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+    }
+
+    setTimeout(tick, deleting ? 28 : 48);
+  }
+  tick();
+
+  // Scroll reveal for sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Skill bar fill on scroll into view
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.style.width = el.dataset.width + '%';
+        skillObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  skillFills.forEach(el => skillObserver.observe(el));
+</script>
+
+</body>
+</html>
